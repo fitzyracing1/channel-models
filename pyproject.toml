@@ -7,6 +7,7 @@ name = "channel-models"
 version = "0.1.0"
 description = "Channels that verify deor seeds and run the ONNX model inside"
 readme = "README.md"
+license = { file = "LICENSE" }
 requires-python = ">=3.10"
 dependencies = [
   "numpy>=1.26",
