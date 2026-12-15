@@ -1,0 +1,9 @@
+.channel-models/
+.pytest_cache/
+.venv/
+__pycache__/
+*.egg-info/
+*.pem
+*.onnx
+dist/
+build/

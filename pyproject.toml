@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "channel-models"
+version = "0.1.0"
+description = "Channels that verify deor seeds and run the ONNX model inside"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.26",
+  "onnxruntime>=1.18",
+]
+
+[project.optional-dependencies]
+dev = [
+  "cryptography>=41",
+  "onnx>=1.16",
+  "pytest>=8",
+  "scikit-learn>=1.4",
+]
+train = [
+  "onnx>=1.16",
+  "scikit-learn>=1.4",
+]
+
+[project.scripts]
+channel-models = "channel_models.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

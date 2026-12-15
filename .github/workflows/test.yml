@@ -1,0 +1,30 @@
+name: test
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout channel-models
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install channel-models and test dependencies
+        run: python -m pip install -e ".[dev]"
+
+      - name: Checkout deor
+        run: |
+          git clone https://github.com/fitzyracing1/deor.git "$RUNNER_TEMP/deor"
+          git -C "$RUNNER_TEMP/deor" checkout 107481e957a917c948c6a43cc1fed8ff81296b05
+
+      - name: Run tests
+        env:
+          DEOR_ROOT: ${{ runner.temp }}/deor
+        run: python -m pytest -q
